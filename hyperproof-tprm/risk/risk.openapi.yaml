@@ -1,7 +1,7 @@
 openapi: 3.0.1
 info:
   title: Risk API
-  description: Proof-of-concept TPRM API used to prototype the Redocly docs pipeline.
+  description: Proof-of-concept TPRM API used to prototype the Redocly docs pipeline. khalid
   version: '1.0'
 servers:
 - url: https://api.expent.ai/apis/v2
@@ -74,8 +74,8 @@ paths:
         required: true
         schema:
           type: string
-          description: Unique identifier of the risk assessment.
-        description: Unique identifier of the risk assessment.
+          description: Unique identifier of the risk assessment. khalid 5
+        description: Unique identifier of the risk assessment. khalid 5
       requestBody:
         required: true
         content:

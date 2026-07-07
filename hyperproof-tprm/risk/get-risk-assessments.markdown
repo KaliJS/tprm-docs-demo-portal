@@ -2,7 +2,7 @@
 
 #### Description
 
-Fetches a collection of third-party risk assessments in your organization. Use this endpoint to retrieve all assessments, then page or filter them in your application.
+Fetches a collection of third-party risk assessments in your organization. Use this endpoint to retrieve all assessments, then page or filter them in your application. khalid 10
 
 #### Example
 
