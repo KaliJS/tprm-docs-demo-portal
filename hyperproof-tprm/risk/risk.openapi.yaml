@@ -1,0 +1,174 @@
+openapi: 3.0.1
+info:
+  title: Risk API
+  description: Proof-of-concept TPRM API used to prototype the Redocly docs pipeline.
+  version: '1.0'
+servers:
+- url: https://api.expent.ai/apis/v2
+  description: Hyperproof TPRM
+security:
+- oauth2: []
+paths:
+  /risks:
+    get:
+      summary: Get Risk Assessments
+      description:
+        $ref: get-risk-assessments.markdown
+      operationId: get-risk-assessments
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Risk'
+                type: array
+    post:
+      summary: Create Risk Assessment
+      description:
+        $ref: create-risk-assessment.markdown
+      operationId: create-risk-assessment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RiskCreate'
+        required: true
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Risk'
+  /risks/{riskId}:
+    get:
+      summary: Get Risk Assessment
+      description:
+        $ref: get-risk-assessment.markdown
+      operationId: get-risk-assessment
+      parameters:
+      - name: riskId
+        in: path
+        required: true
+        schema:
+          type: string
+          description: Unique identifier of the risk assessment.
+        description: Unique identifier of the risk assessment.
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Risk'
+    patch:
+      summary: Update Risk Assessment
+      description:
+        $ref: update-risk-assessment.markdown
+      operationId: update-risk-assessment
+      parameters:
+      - name: riskId
+        in: path
+        required: true
+        schema:
+          type: string
+          description: Unique identifier of the risk assessment.
+        description: Unique identifier of the risk assessment.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RiskUpdate'
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Risk'
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://api.expent.ai/apis/token
+          scopes:
+            read: Grants read access
+            write: Grants write access
+  schemas:
+    Risk:
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the risk assessment.
+        name:
+          type: string
+          description: The name of the risk assessment.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RiskStatus'
+          description: The current status of the risk assessment.
+        score:
+          description: Overall risk score from 0 to 100.
+          nullable: true
+          type: integer
+        createdOn:
+          type: string
+          description: The date the risk assessment was created (ISO-8601 format).
+      type: object
+      required:
+      - id
+      - name
+      - status
+      - createdOn
+      example:
+        createdOn: '2026-01-12T18:26:10.005365Z'
+        id: 9b1c2d3e-4f56-7890-abcd-ef1234567890
+        name: Acme Corp annual review
+        score: 42
+        status: inProgress
+    RiskCreate:
+      properties:
+        name:
+          type: string
+          description: The name of the risk assessment.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RiskStatus'
+          description: Initial status of the risk assessment.
+          default: draft
+      type: object
+      required:
+      - name
+      example:
+        name: Acme Corp annual review
+        status: draft
+    RiskStatus:
+      type: string
+      enum:
+      - draft
+      - inProgress
+      - completed
+    RiskUpdate:
+      properties:
+        name:
+          description: Updated name of the risk assessment.
+          nullable: true
+          type: string
+        status:
+          description: Updated status of the risk assessment.
+          nullable: true
+          allOf:
+          - $ref: '#/components/schemas/RiskStatus'
+        score:
+          description: Updated overall risk score from 0 to 100.
+          nullable: true
+          type: integer
+      type: object
+      example:
+        score: 88
+        status: completed

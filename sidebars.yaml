@@ -1,0 +1,9 @@
+- group: Hyperproof TPRM
+  items:
+    - page: ./hyperproof-tprm/index.md
+    - group: Risk
+      items:
+        - directory: ./hyperproof-tprm/risk
+    - group: Vendor
+      items:
+        - directory: ./hyperproof-tprm/vendor

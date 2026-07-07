@@ -1,0 +1,17 @@
+extends:
+  - minimal
+
+seo:
+  title: TPRM Docs Demo Portal
+  description: Demo developer portal for the TPRM docs pipeline.
+
+navbar:
+  items:
+    - group: APIs
+      items:
+        - page: hyperproof-tprm/index.md
+          label: Hyperproof TPRM
+
+reunite:
+  ignoreLinkChecker: true
+  ignoreLint: true

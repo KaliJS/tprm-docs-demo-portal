@@ -1,0 +1,8 @@
+{
+  "name": "tprm-docs-demo-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx @redocly/cli preview"
+  }
+}

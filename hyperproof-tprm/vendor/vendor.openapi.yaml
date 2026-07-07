@@ -1,0 +1,128 @@
+openapi: 3.0.1
+info:
+  title: Vendor API
+  description: Proof-of-concept TPRM API used to prototype the Redocly docs pipeline.
+  version: '1.0'
+servers:
+- url: https://api.expent.ai/apis/v2
+  description: Hyperproof TPRM
+security:
+- oauth2: []
+paths:
+  /vendors:
+    get:
+      summary: Get Vendors
+      description:
+        $ref: get-vendors.markdown
+      operationId: get-vendors
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Vendor'
+                type: array
+    post:
+      summary: Create Vendor
+      description:
+        $ref: create-vendor.markdown
+      operationId: create-vendor
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VendorCreate'
+        required: true
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vendor'
+  /vendors/{vendorId}:
+    get:
+      summary: Get Vendor
+      description:
+        $ref: get-vendor.markdown
+      operationId: get-vendor
+      parameters:
+      - name: vendorId
+        in: path
+        required: true
+        schema:
+          type: string
+          description: Unique identifier of the vendor.
+        description: Unique identifier of the vendor.
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vendor'
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://api.expent.ai/apis/token
+          scopes:
+            read: Grants read access
+            write: Grants write access
+  schemas:
+    RiskLevel:
+      type: string
+      enum:
+      - low
+      - medium
+      - high
+    Vendor:
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the vendor.
+        name:
+          type: string
+          description: The name of the vendor.
+        category:
+          type: string
+          description: The business category of the vendor.
+        riskLevel:
+          allOf:
+          - $ref: '#/components/schemas/RiskLevel'
+          description: The assessed risk level of the vendor.
+        active:
+          type: boolean
+          description: Whether the vendor is currently active.
+      type: object
+      required:
+      - id
+      - name
+      - category
+      - riskLevel
+      - active
+      example:
+        active: true
+        category: Cloud Infrastructure
+        id: 1a2b3c4d-5e6f-7890-abcd-ef0123456789
+        name: Globex Ltd
+        riskLevel: medium
+    VendorCreate:
+      properties:
+        name:
+          type: string
+          description: The name of the vendor.
+        category:
+          type: string
+          description: The business category of the vendor.
+      type: object
+      required:
+      - name
+      - category
+      example:
+        category: Cloud Infrastructure
+        name: Globex Ltd
