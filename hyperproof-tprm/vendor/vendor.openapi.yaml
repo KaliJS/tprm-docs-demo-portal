@@ -1,7 +1,7 @@
 openapi: 3.0.1
 info:
   title: Vendor API
-  description: Proof-of-concept TPRM API used to prototype the Redocly docs pipeline.
+  description: Proof-of-concept TPRM API used to prototype the Redocly docs pipeline. khalid
   version: '1.0'
 servers:
 - url: https://api.expent.ai/apis/v2
